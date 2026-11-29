@@ -33,6 +33,10 @@ export class UnsharedPool implements Uint32Pool {
       throw new RangeError(
         `Pool capacity exceeded, please raise ${this.configParamName} above ${this.maxItems}`);
     }
+    // A mark taken deeper in the stack must follow the pool down: once the length
+    // drops below it, the marked region is gone and any later return lands above
+    // an unreachable mark, so `peekSinceMark` would silently miss it.
+    if (this.data[0] < this.data[1]) this.data[1] = this.data[0];
     return this.data[length + HEADER_LENGTH];
   }
 
@@ -101,6 +105,8 @@ export class SharedAtomicPool {
       throw new RangeError(
         `Pool capacity exceeded, please raise ${this.configParamName} above ${this.maxItems}`);
     }
+    // see UnsharedPool.take: the mark must not outlive the region it points into
+    if (this.data[0] < this.data[1]) Atomics.store(this.data, 1, this.data[0]);
     return this.data[length + HEADER_LENGTH];
   }
 
