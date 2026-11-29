@@ -100,8 +100,13 @@ export class SharedAtomicPool {
   }
 
   take(): number {
-    const length = Atomics.sub(this.data, 0, 1);
+    // Atomics.sub returns the value *before* the subtraction, unlike the prefix
+    // decrement used by the unshared pool. Reading the slot at that value picked the
+    // entry above the top of the stack and skipped the capacity check entirely.
+    const previous = Atomics.sub(this.data, 0, 1);
+    const length = previous - 1;
     CHECK: if (length < 0) {
+      Atomics.add(this.data, 0, 1);
       throw new RangeError(
         `Pool capacity exceeded, please raise ${this.configParamName} above ${this.maxItems}`);
     }
