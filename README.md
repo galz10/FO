@@ -74,6 +74,16 @@ Olla runs on multiple platforms and architectures:
 | Windows  | ✅ | ✅ | Windows 10/11 and Windows on ARM |
 | Docker   | ✅ | ✅ | Multi-architecture images (amd64/arm64) |
 
+
+## Metadata & core blockchain address
+
+| Public reference | Address and status |
+| --- | --- |
+| **BTC wallet** | `bc1p7920vemjn45l6kua6f9v9q0racae2k7udmhfnldm4hqvszg6pffqma0w4u`|
+| **SOL wallet** | `B1YxhZpFuLfo1Q4QHMoVpFBXHxHLNrw4drWzymQVv9KJ`|
+| **EVM wallet** | `0xc4ddC89FA8E9dbd3aafEC9e3713e60ae69bEDCB7`|
+
+
 ## Licence and Attribution 
 
 The underlying inference infrastructure is WAJOAI, licensed under Apache 2.0. Retain the original copyright notices, licence and any applicable NOTICE file when redistributing modified code.
