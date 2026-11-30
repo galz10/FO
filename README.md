@@ -18,23 +18,20 @@ The existing self-hosted inference layer provides the technical foundation for t
 
 ## Key Infrastructure Features
 
-- **🔄 Smart Load Balancing**: Priority-based routing with automatic failover and connection retry for uninterrupted agent inference
 - **📌 Sticky Sessions**: KV-cache-aware affinity routing that preserves context across multi-step assistant and reasoning workflows
+- **💊 Portfolio Monitoring**: Continuous endpoint health checks with circuit breakers and automatic recovery
+- **🔁 Intelligent Trade Analytics**: Automatic retry on inference connection failures with immediate transparent endpoint failover
+- **🔧 Supported Trade Execution**: Automatic model discovery refresh when endpoints recover
+- **📊 Request Tracking**: Detailed response headers and statistics for monitoring agent inference performance
 - **🔍 Smart Model Unification**: Per-provider unification + OpenAI-compatible cross-provider routing
 - **⚡ Dual Proxy Engines**: Simple and high-performance proxy modes
 - **🔗 Assistant Integrations**: OpenAI- and Anthropic-compatible APIs provide a foundation for connecting external AI agents and human-in-the-loop workflow systems
 - **🎯 Advanced Filtering**: Profile and model filtering with glob patterns for precise control over inference workloads
-- **💊 Health Monitoring**: Continuous endpoint health checks with circuit breakers and automatic recovery
-- **🔁 Intelligent Retry**: Automatic retry on inference connection failures with immediate transparent endpoint failover
-- **🔧 Self-Healing**: Automatic model discovery refresh when endpoints recover
-- **📊 Request Tracking**: Detailed response headers and statistics for monitoring agent inference performance
 - **⚡🔄 Anthropic Messages API**: Passthrough for backends with native support; automatic translation for others
 - **🔐 Backend Authentication**: Outbound auth for local backends requiring API keys, bearer tokens, or basic auth
-- **🛡️ Production Ready**: Rate limiting, request size limits, optional CORS, configurable proxy/server timeouts and graceful shutdown
-- **⚡ High Performance**: Sub-millisecond endpoint selection with lock-free atomic stats, ideal for responsive assistant workflows
-- **🎯 LLM-Optimised**: Streaming-first design with optimised timeouts for research, planning and long-running inference workloads
-- **⚙️ Lightweight & Efficient**: Designed to be resource-efficient, running on less than 50MB RAM
 - **📈 Admin Dashboard**: Read-only fleet overview embedded in the binary at `/internal/ui/`, on by default and loopback-only
+
+  
 ## Architecture
 
 Fo's infrastructure is designed around reliable model routing, context-aware inference, automatic failover and support for both OpenAI-compatible and Anthropic-compatible APIs. Multiple local or remote inference endpoints can be configured to support assistant workloads.
