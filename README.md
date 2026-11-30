@@ -80,7 +80,7 @@ Olla runs on multiple platforms and architectures:
 | Public reference | Address and status |
 | --- | --- |
 | **BTC wallet** | `bc1p7920vemjn45l6kua6f9v9q0racae2k7udmhfnldm4hqvszg6pffqma0w4u`|
-| **SOL wallet** | `G4aPfrKLo3N8ge5VJEzn7ovjViFuZeYAsuqwhAhfpcNZ`|
+| **SOL wallet** | `9m4wLakNBU4f2Vi1cMKVdmfY5bWafa9EqugmCGhipump`|
 | **EVM wallet** | `0xc4ddC89FA8E9dbd3aafEC9e3713e60ae69bEDCB7`|
 
 
