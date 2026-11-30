@@ -1,6 +1,5 @@
 <div align="center">
   <h1>Fo by Wajo</h1>
-  <p><strong>An executive assistant that uses AI &amp; humans to get things done.</strong></p>
 </div>
 
 Fo is an executive assistant in development by WajoAI, designed to turn everyday requests into completed work. It combines AI-driven research, reasoning and planning with human judgment and real-world execution.
