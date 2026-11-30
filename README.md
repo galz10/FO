@@ -15,6 +15,9 @@ Fo is designed around a simple workflow:
 
 The existing self-hosted inference layer provides the technical foundation for this vision. Human task assignment, external actions and approval workflows require additional integrations and are not yet built-in capabilities of the inference proxy.
 
+![Olla Single OpenAI](assets/diagrams/features.excalidraw.png)
+
+
 ## Key Infrastructure Features
 
 - **🔄 Smart Load Balancing**: Priority-based routing with automatic failover and connection retry for uninterrupted agent inference
@@ -38,24 +41,47 @@ The existing self-hosted inference layer provides the technical foundation for t
 
 Fo's infrastructure is designed around reliable model routing, context-aware inference, automatic failover and support for both OpenAI-compatible and Anthropic-compatible APIs. Multiple local or remote inference endpoints can be configured to support assistant workloads.
 
+## Supported Backends
+
+Olla proxies the following self-hosted inference backends. The **Anthropic API** column shows whether `/olla/anthropic/` requests are forwarded as-is (native passthrough) or translated from Anthropic format to OpenAI format on the fly.
+
+| Backend | Docs | Anthropic API |
+|---------|------|---------------|
+| [Ollama](https://ollama.com) | [Integration](https://putrkobey.github.io/olla/integrations/backend/ollama/) | ⚡ Passthrough (v0.14.0+) |
+| [LM Studio](https://lmstudio.ai/) | [Integration](https://putrkobey.github.io/olla/integrations/backend/lmstudio/) | ⚡ Passthrough (v0.4.1+) |
+| [vLLM](https://github.com/vllm-project/vllm) | [Integration](https://putrkobey.github.io/olla/integrations/backend/vllm/) | ⚡ Passthrough (v0.11.1+) |
+| [vLLM-MLX](https://github.com/waybarrios/vllm-mlx/) | [Integration](https://putrkobey.github.io/olla/integrations/backend/vllm-mlx/) | ⚡ Passthrough |
+| [llama.cpp](https://github.com/ggerganov/llama.cpp) | [Integration](https://putrkobey.github.io/olla/integrations/backend/llamacpp/) | ⚡ Passthrough (b4847+) |
+| [Docker Model Runner](https://docs.docker.com/ai/model-runner/) | [Integration](https://putrkobey.github.io/olla/integrations/backend/docker-model-runner/) | ⚡ Passthrough |
+| [oMLX](https://github.com/jundot/omlx) | [Integration](https://putrkobey.github.io/olla/integrations/backend/omlx/) | ⚡ Passthrough (v0.4.2+) |
+| [SGLang](https://github.com/sgl-project/sglang) | [Integration](https://putrkobey.github.io/olla/integrations/backend/sglang/) | ⚡ Passthrough (v0.5.9+) |
+| [LMDeploy](https://github.com/InternLM/lmdeploy) | [Integration](https://putrkobey.github.io/olla/integrations/backend/lmdeploy/) | ⚡ Passthrough (v0.13.0+) |
+| [Lemonade SDK](https://github.com/lemonade-sdk/lemonade) | [Integration](https://putrkobey.github.io/olla/integrations/backend/lemonade/) | 🔄 Translation |
+| [LiteLLM](https://github.com/BerriAI/litellm) | [Integration](https://putrkobey.github.io/olla/integrations/backend/litellm/) | 🔄 Translation |
+| OpenAI-compatible (generic) | [Integration](https://putrkobey.github.io/olla/integrations/overview/) | 🔄 Translation |
+| [Text Embeddings Inference](https://github.com/huggingface/text-embeddings-inference) | [Integration](https://putrkobey.github.io/olla/integrations/backend/text-embeddings-inference/) | N/A (no chat or text generation) |
+
+> **⚡ Passthrough**: Olla forwards Anthropic-format requests directly; the backend handles them natively, with no translation overhead. \
+> **🔄 Translation**: Olla converts Anthropic ↔ OpenAI format automatically; any OpenAI-compatible backend works transparently.
+
+LiteLLM is the recommended bridge when you need Olla to reach hosted cloud APIs (OpenAI, Anthropic, Bedrock, etc.). Learn more 
+about how they compare [Olla vs LiteLLM](https://tensorfoundry.io/blog/olla-vs-litellm) and where each fits, where each wins etc.
+
+
 ## Platform Support
 
-The underlying inference layer supports Linux, macOS, Windows and Docker on AMD64 and ARM64 architectures.
+Olla runs on multiple platforms and architectures:
 
-## Getting Started
-
-The inference layer runs as a standalone CLI application with a configuration file. Configure your model endpoints, start the service and verify endpoint health before connecting assistant workflows.
-
-Project-specific installation and deployment instructions will be added once the WajoAI distribution is available.
-
-## Contributing
-
-Contributions to assistant orchestration, human-in-the-loop workflows, reliability and documentation are welcome.
+| Platform | AMD64 | ARM64 | Notes |
+|----------|-------|-------|-------|
+| Linux    | ✅ | ✅ | Full support including Raspberry Pi 4+ |
+| macOS    | ✅ | ✅ | Intel and Apple Silicon (M1/M2/M3/M4) |
+| Windows  | ✅ | ✅ | Windows 10/11 and Windows on ARM |
+| Docker   | ✅ | ✅ | Multi-architecture images (amd64/arm64) |
 
 ## Licence and Attribution
 
-The underlying inference infrastructure is based on [Olla](https://github.com/putrkobey/Olla), licensed under Apache 2.0. Retain the original copyright notices, licence and any applicable NOTICE file when redistributing modified code. See [LICENSE](LICENSE).
-
+The underlying inference infrastructure is WAJOAI, licensed under Apache 2.0. Retain the original copyright notices, licence and any applicable NOTICE file when redistributing modified code.
 ---
 
 <div align="center">
