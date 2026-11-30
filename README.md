@@ -15,8 +15,6 @@ Fo is designed around a simple workflow:
 
 The existing self-hosted inference layer provides the technical foundation for this vision. Human task assignment, external actions and approval workflows require additional integrations and are not yet built-in capabilities of the inference proxy.
 
-![Olla Single OpenAI](assets/diagrams/features.excalidraw.png)
-
 
 ## Key Infrastructure Features
 
