@@ -74,9 +74,10 @@ Olla runs on multiple platforms and architectures:
 | Windows  | ✅ | ✅ | Windows 10/11 and Windows on ARM |
 | Docker   | ✅ | ✅ | Multi-architecture images (amd64/arm64) |
 
-## Licence and Attribution
+## Licence and Attribution 
 
 The underlying inference infrastructure is WAJOAI, licensed under Apache 2.0. Retain the original copyright notices, licence and any applicable NOTICE file when redistributing modified code.
+
 ---
 
 <div align="center">
