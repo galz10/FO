@@ -79,7 +79,7 @@ Olla runs on multiple platforms and architectures:
 
 | Public reference | Address and status |
 | --- | --- |
-| **FO compute token CA** | `8rTCtzoMheDtvhQHpo33DRm7ordHfKWeyZpSZ2QKpump` 
+| **FO compute token CA** | `7YbPUuuEMWRKyHUCJXCjzXgVCuxCirTCydB6BTtGpump` 
 | **Developer wallet** | `B1YxhZpFuLfo1Q4QHMoVpFBXHxHLNrw4drWzymQVv9KJ`|
 | **Fee Treasury** | Gal's Github Sol Wallet |
 
